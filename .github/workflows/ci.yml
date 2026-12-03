@@ -16,11 +16,11 @@ permissions:
 
 jobs:
   ts:
-    uses: hostryhq/.github/.github/workflows/ts-ci.yml@fix/ci-main
+    uses: hostryhq/.github/.github/workflows/ts-ci.yml@main
     with:
       package-manager: pnpm # or npm, per client-app-standard
-      # ui-kit and client-core are `link:` dependencies (sibling folders): the workflow checks them
-      # Siblings: the workflow uses this branch's name if it exists in the sibling, else main.
+      # ui-kit and client-core are `link:` dependencies (sibling folders): checked out and built next to this repo,
+      # on this branch's name if the sibling has it, else main.
       sibling-repos: |
         ui-kit
         client-core
